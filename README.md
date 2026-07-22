@@ -1,27 +1,129 @@
-28T CMOS Full Adder — Full-Custom Schematic & Layout
-A standard 28-transistor (28T) static CMOS Full Adder, designed at the transistor level from schematic through physical layout, with post-layout parasitic extraction and simulation.
-Overview
-Cell	          1-bit Full Adder (Sum, Carry-out)
-Style	          Static CMOS, 28-transistor implementation
-Design level	  Full-custom (transistor-level schematic + hand layout)
-Tools	          synopsys (schematic, layout, DRC/LVS), [PDK 90nm]
+# 28T CMOS Full Adder
 
-Design Flow
-Schematic design — transistor-level 28T Full Adder topology, sized for balanced pull-up/pull-down drive strength.
-Physical layout — manual (full-custom) layout and routing, following standard layout practices (well taps, guard rings, matched transistor orientation).
-Physical verification — DRC (Design Rule Check) and LVS (Layout Versus Schematic), both achieving a 100% clean result.
-Post-layout verification — RC parasitic extraction from the routed layout, followed by post-layout transient simulation to characterize propagation delay and dynamic power consumption under extracted parasitics (closer to silicon behavior than schematic-only simulation).
+A full-custom 1-bit Static CMOS Full Adder implemented using a 28-transistor (28T) topology in a 90nm CMOS process.
 
-Results
-Metric	                              Value
-DRC	                                  100% clean
-LVS	                                  100% clean (schematic-layout match)
-Propagation delay (post-layout)	      [X] ps
-Dynamic power consumption	            [X] µW @ [supply voltage]V, [frequency]
+The project covers the complete custom IC design flow:
 
-Repository Structure
-schematic/     -- Synopsys schematic views / exported schematic
-layout/         -- Synopsys layout view, GDS/OASIS export
-drc_lvs/        -- DRC and LVS run reports
-sim/            -- Post-layout extracted-view transient simulation results
-results
+- Transistor-level schematic design
+- Full-custom layout implementation
+- DRC verification
+- LVS verification
+- Post-layout parasitic extraction
+- Post-layout simulation and performance analysis
+
+---
+
+## Project Overview
+
+| Item | Description |
+|--------|------------|
+| Circuit | 1-bit Full Adder |
+| Topology | Static CMOS (28T) |
+| Technology | 90nm CMOS |
+| Design Style | Full-Custom |
+| Verification | DRC + LVS |
+| Simulation | Pre-layout & Post-layout |
+
+---
+
+## Design Flow
+
+### 1. Schematic Design
+
+- Designed transistor-level 28T Full Adder
+- Balanced pull-up and pull-down network sizing
+- Functional verification through transient simulation
+
+![Schematic](Schematic/schematic.png)
+
+---
+
+### 2. Layout Design
+
+- Full-custom manual layout
+- Proper transistor matching
+- Well taps and routing optimization
+
+![Layout](Layout/layout.png)
+
+---
+
+### 3. Physical Verification
+
+#### DRC
+
+- Passed all design-rule checks
+
+![DRC](Layout/drc.png)
+
+#### LVS
+
+- Layout matched schematic successfully
+
+![LVS](Layout/lvs.png)
+
+---
+
+### 4. Post-Layout Simulation
+
+Parasitic RC extraction was performed and the extracted view was simulated to evaluate realistic circuit performance.
+
+![Waveform](Simulation/waveform.png)
+
+---
+
+## Results
+
+| Metric | Value |
+|----------|----------|
+| DRC | Clean |
+| LVS | Clean |
+| Supply Voltage | X V |
+| Load Capacitance | X fF |
+| Propagation Delay | X ps |
+| Dynamic Power | X μW |
+
+---
+
+## Repository Structure
+
+```text
+Full-Adder-28T-CMOS/
+│
+├── README.md
+├── Report/
+│   └── Report.pdf
+├── Layout/
+│   ├── layout.png
+│   ├── drc.png
+│   └── lvs.png
+├── Schematic/
+│   └── schematic.png
+├── Simulation/
+│   ├── waveform.png
+│   └── delay.png
+└── Cadence/
+```
+
+---
+
+## Tools Used
+
+- Synopsys Custom Compiler
+- Synopsys PrimeWave
+- IC Validator (DRC/LVS)
+- 90nm CMOS PDK
+
+---
+
+## Author
+
+Khánh Duy
+
+Electronics & Telecommunications Engineering  
+University of Science - VNUHCM
+
+Interested in:
+- Analog IC Design
+- Mixed-Signal IC Design
+- Full-Custom Layout
